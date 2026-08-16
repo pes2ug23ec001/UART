@@ -1,11 +1,11 @@
 module uart_tx (
     input  wire clk,
     input  wire rst,
-    input  wire tick,        // from your baud_gen module
-    input  wire [7:0] data,  // byte to send
-    input  wire send,        // pulse high to start sending
-    output reg  tx,          // the actual serial line
-    output reg  busy         // high while transmitting
+    input  wire tick,        
+    input  wire [7:0] data,  
+    input  wire send,        
+    output reg  tx,          
+    output reg  busy         
 );
 
     localparam IDLE  = 0, START = 1, DATA = 2, STOP = 3;
