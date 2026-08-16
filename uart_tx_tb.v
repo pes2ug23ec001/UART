@@ -2,7 +2,7 @@ module uart_tx_tb;
     reg clk = 0;
     reg rst = 1;
     reg send = 0;
-    reg [7:0] data = 8'b10110101;  // the byte we'll try to send
+    reg [7:0] data = 8'b10110101;  
     wire tick;
     wire tx;
     wire busy;
@@ -40,7 +40,7 @@ module uart_tx_tb;
         #200 $finish;
     end
 
-    // print tx line every time it changes, so we can read the frame in the console
+    
     always @(tx) begin
         $display("Time %0t: tx = %b", $time, tx);
     end
@@ -48,11 +48,11 @@ module uart_tx_tb;
     // self-checking receiver logic - samples tx and compares against expected byte
     task check_transmission(input [7:0] expected_data);
         begin
-            // wait for the start bit (tx goes low from idle high)
+            
             @(negedge tx);
             $display("Start bit detected at time %0t", $time);
 
-            // land in the middle of the start bit, then step one full bit period at a time
+            
             #(100/2);
 
             for (j = 0; j < 8; j = j + 1) begin
